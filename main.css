@@ -110,3 +110,44 @@ body {
 .icon-right {
   right: 1.5rem;
 }
+
+/* CARD SLIDE STYLES */
+.card-slide-container {
+  padding: 6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4rem;
+}
+.card-container {
+  position: relative;
+  width: 50%;
+  height: 480px;
+}
+.card-container--rare::before {
+  content: "";
+  position: absolute;
+  inset: -8rem;
+  background: url(./assets/glow.png) center / 120% no-repeat;
+  z-index: -100;
+
+  animation: spin-glow 10s linear infinite;
+}
+@keyframes spin-glow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.card-back-image,
+.card-image {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.card-back-image{
+  z-index: 10;
+}
